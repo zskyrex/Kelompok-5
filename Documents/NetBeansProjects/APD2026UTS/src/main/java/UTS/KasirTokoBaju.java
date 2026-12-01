@@ -11,16 +11,19 @@ import java.util.Arrays;
  */
 public class KasirTokoBaju {
     static Scanner input = new Scanner(System.in);
-    static final int barang = 100;
-    static String[] kodeBaju = new String[barang];
-    static String[] namaBaju = new String[barang];
-    static String[] ukuranBaju = new String[barang];
-    static double[] hargaBaju = new double[barang];
-    static int[] stokBaju = new int[barang];
+    static final int maksBarang = 100;
+    static String[] kodeBaju = new String[maksBarang];
+    static String[] namaBaju = new String[maksBarang];
+    static String[] ukuranBaju = new String[maksBarang];
+    static double[] hargaBaju = new double[maksBarang];
+    static int[] stokBaju = new int[maksBarang];
     static int jumlahBarang = 0;
     
-    static final int laporanHarian = 50;
-    
+    static final int maksTransaksi = 50;  
+    static String[] riwayatNota= new String[maksTransaksi];
+    static int[] riwayatTotalPcs = new int[maksTransaksi];
+    static double[] riwayatTotalBayar = new double[maksTransaksi];
+    static int jumlahTransaksi = 0;
     
     public static void main(String[] args) {
         int menu;
@@ -60,7 +63,7 @@ public class KasirTokoBaju {
     static void inputBarang() {
         char lanjut;
         do {
-        if (jumlahBarang >= barang){
+        if (jumlahBarang >= maksBarang){
             System.out.println("Barang telah mencapai kapasitas");
             break;
         }
@@ -125,7 +128,6 @@ public class KasirTokoBaju {
         System.out.println("=============================================================================");
        }
     }
-    
     static int cariIndeksBaju(String kodeCari) {
         for (int i = 0; i < jumlahBarang; i++) {
             if (kodeBaju[i].equalsIgnoreCase(kodeCari)){
