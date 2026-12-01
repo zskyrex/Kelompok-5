@@ -128,14 +128,6 @@ public class KasirTokoBaju {
         System.out.println("=============================================================================");
        }
     }
-    static int cariIndeksBaju(String kodeCari) {
-        for (int i = 0; i < jumlahBarang; i++) {
-            if (kodeBaju[i].equalsIgnoreCase(kodeCari)){
-            return i;
-          }
-        }
-        return -1;
-    }
     
     static void tambahStock() {
         if (jumlahBarang == 0){
@@ -161,19 +153,27 @@ public class KasirTokoBaju {
             System.out.println("jumlah masuk stok harus lebih dari 0.");
         }   
     }
-    
-    static void cariProduk() {
-        
+    //bagian ella
+    static int cariIndeksBaju(String kodeCari) {
+        for (int i = 0; i < jumlahBarang; i++) {
+            if (kodeBaju[i].equalsIgnoreCase(kodeCari)){
+            return i;
+          }
+        }
+        return -1;
     }
+
     static void inputKeranjang () {
         
     }
+    //bagian della
     static void hitungDiskon() {
         
     }
     static void prosesBayarDanStruk() {
         
     }
+    //bagian andro
     static void laporanHarian() {
         
     }
