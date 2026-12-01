@@ -29,10 +29,10 @@ public class KasirTokoBaju {
         int menu;
         do {
             System.out.println("=================================================");
-            System.out.println("\tKasir Toko Bandung jaya");
+            System.out.println("\tKasir Toko Baju jaya");
             System.out.println("=================================================");
             System.out.println("DAFTAR MENU         :");
-            System.out.println("1. Barang & stock");
+            System.out.println("1. Input Baju & stock");
             System.out.println("2. Lihat Katalog & Stok");
             System.out.println("3. Transaksi Baru");
             System.out.println("4. Tambah / Update Stok barang");
@@ -116,7 +116,7 @@ public class KasirTokoBaju {
     }
     static void tampilKatalog(){
         if (jumlahBarang == 0){
-            System.out.println("Tidak ada produk yang tersedia");
+            System.out.println("Tidak ada produk yang tersedia, pilih nomor 1 untuk memasukkan produk");
             System.out.println();
         }else {
         System.out.println("============================================================================");
@@ -138,8 +138,30 @@ public class KasirTokoBaju {
     }
     
     static void tambahStock() {
+        if (jumlahBarang == 0){
+            System.out.println("Tidak ada produk yang tersedia, pilih nomor 1 untuk memasukkan produk");
+        }
+        tampilKatalog();
+        System.out.println("Masukkan kode baju ");
+        String kode = input.nextLine();
+        int idx = cariIndeksBaju(kode);
         
+        if (idx == -1){
+            System.out.println("Kode baju tidak tersedia!");
+            return;
+        }
+        
+        System.out.println("Jumlah stok yang dingin diperbarui : "+namaBaju[idx]);
+        int tambahan = input.nextInt();
+        input.nextLine();
+        
+        if (tambahan > 0){
+            stokBaju[idx] += tambahan ;
+        }else {
+            System.out.println("jumlah masuk stok harus lebih dari 0.");
+        }   
     }
+    
     static void cariProduk() {
         
     }
