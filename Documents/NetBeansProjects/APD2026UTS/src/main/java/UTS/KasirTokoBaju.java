@@ -59,7 +59,7 @@ public class KasirTokoBaju {
                     laporanHarian();
                     break;
                 case 6:
-                    System.out.println("Kasir ditutup!");
+                    System.out.println("Kasir ditutup!. Program selesai!");
                     break;
                 default:
                     System.out.println("Pilihan tidak valid");
@@ -78,9 +78,9 @@ public class KasirTokoBaju {
             }
             System.out.println();
             System.out.println("\t\tInput Barang baru");
-            System.out.print("Masukkan kode baju (Misalnya B01) :");
-            String kode = input.nextLine();
             input.nextLine();
+            System.out.print("Masukkan kode baju (Misalnya B01) :");
+            String kode = input.nextLine();  
             if (cariIndeksBaju(kode) != -1) {
                 System.out.println("Kode baju sudah di registrasi [!}");
                 System.out.println("Tambahkan stock pada menu ke 4 [!]");
@@ -108,7 +108,7 @@ public class KasirTokoBaju {
                     if (stok >= 0) {
                         break;
                     }
-                    System.out.println("Masukkan jumlah ");
+                    System.out.println("Masukkan stok baju lebih dari 0.");
                 }
 
                 kodeBaju[jumlahBarang] = kode;
@@ -132,8 +132,8 @@ public class KasirTokoBaju {
             System.out.println("============================================================================");
             System.out.println("Kode Baju\tNama Baju\tUkuran Baju\tHarga Baju\tStok Baju");
             System.out.println("============================================================================");
-            for (int i = 0; i < kodeBaju.length; i++) {
-                System.out.println(kodeBaju[i] + namaBaju[i] + ukuranBaju[i] + hargaBaju[i] + stokBaju[i]);
+            for (int i = 0; i < jumlahBarang; i++) {
+                System.out.println(kodeBaju[i]+"\t\t"+ namaBaju[i]+"\t\t" + ukuranBaju[i] +"\t\t"+ hargaBaju[i] +"\t\t"+stokBaju[i]);
             }
             System.out.println("=============================================================================");
         }
@@ -142,6 +142,7 @@ public class KasirTokoBaju {
     static void tambahStock() {
         if (jumlahBarang == 0) {
             System.out.println("Tidak ada produk yang tersedia, pilih nomor 1 untuk memasukkan produk");
+            System.out.println();
             return;
         }
         tampilKatalog();
@@ -178,6 +179,7 @@ public class KasirTokoBaju {
     static void inputKeranjang() {
         if (jumlahBarang == 0) {
             System.out.println("Tidak ada produk yang tersedia, pilih nomor 1 untuk memasukkan produk");
+            System.out.println();
             return;
         }
         if (jumlahTransaksi == maksTransaksi) {
