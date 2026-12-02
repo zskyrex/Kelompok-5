@@ -168,7 +168,12 @@ public class KasirTokoBaju {
 
     //bagian ella
     static int cariIndeksBaju(String kodeCari) {
-
+         for (int i = 0; i < jumlahBarang; i++) {
+            if (kodeBaju[i].equalsIgnoreCase(kodeCari)) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     static void inputKeranjang() {
@@ -176,11 +181,14 @@ public class KasirTokoBaju {
     }
 
     //bagian della
-    static void prosesBayarDanStruk(int[] k, int[] kBB, double[] kST, int jumlahKeranjang, int totalBanyakBeli, double subTotalBelanja) {
+    static void prosesBayarDanStruk() {
 
     }
-    static double hitungDiskon(int totalBanyakBeli, double subTotalBelanja, boolean adalahMember) {
+    static double hitungDiskon() {
+        double diskon =0;
         
+        
+        return diskon;
     }
     //bagian andro
     static void laporanHarian() {
