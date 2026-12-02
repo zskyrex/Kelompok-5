@@ -3,9 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package UTS;
-
 import java.util.Scanner;
-import java.util.Arrays;
 
 /**
  *
@@ -291,6 +289,38 @@ public class KasirTokoBaju {
     }
     //bagian andro
     static void laporanHarian() {
-        
+        System.out.println("==============================================");
+        System.out.println("=          LAPORAN PENJUALAN HARIAN          =");
+        System.out.println("==============================================");
+         if (jumlahTransaksi == 0) {
+            System.out.println("Belum ada transaksi yang dilakukan hari ini.");
+            System.out.println();
+         } else {
+             double totalOmset = 0;
+             int totalBajuTerjual = 0;
+         System.out.println("noNota         Baju Terjual        Omset");
+             for (int i = 0; i < jumlahTransaksi; i++) {
+                 System.out.println(riwayatNota[i]+" "+riwayatTotalPcs[i]+" "+riwayatTotalBayar[i]);
+                 totalOmset += riwayatTotalBayar[i];
+                 totalBajuTerjual += riwayatTotalPcs[i];
+             }
+             System.out.println("----------------------------------------------");
+             System.out.println("Total transaksi      : "+jumlahTransaksi);
+             System.out.println("Total baju terjual   : "+totalBajuTerjual+" pcs");
+             System.out.println("Total omset harian   : "+totalOmset);
+         }
+         System.out.println();
+         System.out.println("   Peringatan Stock Baju Menipis !");
+         boolean menipis = false;
+         for (int i = 0; i < jumlahTransaksi; i++) {
+             if (stokBaju[i] <= 3){
+             System.out.println("- ["+kodeBaju[i]+"] "+namaBaju[i]+" (Size "+ukuranBaju[i]+")| Sisa : "+stokBaju[i]);
+             menipis = true;
+             }
+             if (!menipis){
+                 System.out.println("Semua stok baju masih aman");
+             }
+        }
+         System.out.println("==============================================");
     }
 }
